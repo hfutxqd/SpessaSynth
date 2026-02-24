@@ -173,7 +173,9 @@ const initManagerSF = async () => {
     if (!soundBankBufferCurrent) {
         return;
     }
-    titleMessage.textContent = "Initializing...";
+    titleMessage.textContent = localeManager.getLocaleString(
+        "locale.synthInit.startingSynthesizer"
+    );
     if (window.manager) {
         await window.manager.reloadSf(soundBankBufferCurrent);
     } else {
@@ -183,8 +185,9 @@ const initManagerSF = async () => {
             localeManager,
             true
         );
-        // Override temporarily
-        titleMessage.textContent = "Initializing...";
+        titleMessage.textContent = localeManager.getLocaleString(
+            "locale.synthInit.startingSynthesizer"
+        );
 
         await window.manager.ready;
         // Disabled as of 20-11-2025 (firefox regression, lags a lot with console)
@@ -203,13 +206,17 @@ const initManagerSF = async () => {
  * Fetches and replaces the current manager's font
  */
 async function replaceFont(fontName: string) {
-    titleMessage.textContent = "Loading soundfont...";
+    titleMessage.textContent = localeManager.getLocaleString(
+        "locale.synthInit.loadingSoundfont"
+    );
     const data = await fetchFont(fontName, (percent) => {
         progressBar.style.width = `${(percent / 100) * titleMessage.offsetWidth}px`;
         console.info(`Loading sound bank: ${percent}%`);
     });
 
-    titleMessage.textContent = "Parsing soundfont...";
+    titleMessage.textContent = localeManager.getLocaleString(
+        "locale.synthInit.genericLoading"
+    );
     soundBankBufferCurrent = data;
     progressBar.style.width = "0";
     // Prompt the user to click if needed
