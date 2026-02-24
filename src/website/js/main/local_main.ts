@@ -3,7 +3,7 @@ import { Manager } from "../manager/manager.js";
 import { showNotification } from "../notification/notification.js";
 import { LocaleManager } from "../locale/locale_manager.js";
 import { SpessaSynthLogging } from "spessasynth_core";
-import type { LocaleCode } from "../locale/locale_files/locale_list.ts";
+import { getBestLocale } from "../locale/locale_files/locale_list.ts";
 import type { SavedSettings } from "../../server/saved_settings.ts";
 import { readSampleRateParam } from "../utils/sample_rate_param.ts";
 
@@ -59,6 +59,22 @@ const fileInput = document.querySelector<HTMLInputElement>("#midi_file_input")!;
 const fileUpload = document.querySelector<HTMLLabelElement>("#file_upload")!;
 const exportButton =
     document.querySelector<HTMLLabelElement>("#export_button")!;
+
+const localeManager = new LocaleManager(getBestLocale());
+
+for (const element of document.querySelectorAll("*[translate-path]")) {
+    localeManager.bindObjectProperty(
+        element,
+        "textContent",
+        element.getAttribute("translate-path") ?? ""
+    );
+}
+for (const e of document.querySelectorAll("*[translate-path-title]")) {
+    const element = e as HTMLElement;
+    const path = element.getAttribute("translate-path-title") ?? "";
+    localeManager.bindObjectProperty(element, "textContent", path + ".title");
+    localeManager.bindObjectProperty(element, "title", path + ".description");
+}
 
 // Remove the old files
 fileInput.value = "";
@@ -198,7 +214,9 @@ async function replaceFont(fontName: string) {
     progressBar.style.width = "0";
     // Prompt the user to click if needed
     if (context.state === "suspended") {
-        titleMessage.textContent = "Press anywhere to start the app";
+        titleMessage.textContent = localeManager.getLocaleString(
+            "locale.synthInit.pressAnywhere"
+        );
         return;
     }
 
@@ -223,10 +241,6 @@ document.onclick = async () => {
 };
 
 let soundBanks: { name: string; size: number }[] = [];
-
-const localeManager = new LocaleManager(
-    navigator.language.split("-")[0].toLowerCase() as LocaleCode
-);
 
 // Load the list of soundfonts
 const r = await fetch("soundfonts");
