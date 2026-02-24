@@ -314,16 +314,9 @@ export class Manager {
         // Same with title
         for (const e of document.querySelectorAll("*[translate-path-title]")) {
             const element = e as HTMLElement;
-            this.localeManager.bindObjectProperty(
-                element,
-                "textContent",
-                element.getAttribute("translate-path-title") + ".title"
-            );
-            this.localeManager.bindObjectProperty(
-                element,
-                "title",
-                element.getAttribute("translate-path-title") + ".description"
-            );
+            const path = element.getAttribute("translate-path-title") ?? "";
+            this.localeManager.bindObjectProperty(element, "textContent", path + ".title");
+            this.localeManager.bindObjectProperty(element, "title", path + ".description");
         }
 
         if (this.enableDebug) {

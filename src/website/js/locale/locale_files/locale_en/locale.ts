@@ -17,7 +17,8 @@ export const localeEnglish = {
         startingSynthesizer: "Starting Synthesizer...",
         savingSoundfont: "Saving SoundFont for reuse...",
         noWebAudio: "Your browser does not support Web Audio.",
-        done: "Ready!"
+        done: "Ready!",
+        pressAnywhere: "Press anywhere to start the app"
     },
 
     // Top bar buttons

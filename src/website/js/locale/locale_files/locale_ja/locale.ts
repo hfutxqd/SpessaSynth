@@ -23,6 +23,7 @@ export const localeJapanese = {
         startingSynthesizer: "シンセサイザーを起動しています...",
         savingSoundfont: "再利用のためにサウンドフォントを保存しています...",
         noWebAudio: "お使いのブラウザはWeb Audioをサポートしていません。",
+        pressAnywhere: "どこかをクリックしてアプリを起動してください",
         done: "準備完了！"
     },
 

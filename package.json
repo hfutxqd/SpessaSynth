@@ -11,12 +11,20 @@
         "build:fast": "node src/build/build.ts",
         "debug": "src/build/enable_debug.sh",
         "release": "src/build/disable_debug.sh",
-        "clean": "rm -rf dist; rm -rf local-dev; rm -rf server"
+        "clean": "rm -rf dist; rm -rf local-dev; rm -rf server; rm -rf electron-dist; rm -rf release",
+        "electron:build": "node src/build/build_electron.ts",
+        "electron:dev": "npm run electron:build && ELECTRON_RUN_AS_NODE= electron electron-dist",
+        "electron:dist": "npm run electron:build && electron-builder",
+        "electron:dist:win": "npm run electron:build && electron-builder --win",
+        "electron:dist:mac": "npm run electron:build && electron-builder --mac",
+        "electron:dist:linux": "npm run electron:build && electron-builder --linux"
     },
     "devDependencies": {
         "@chialab/esbuild-plugin-meta-url": "^0.18.2",
         "@eslint/js": "^9.33.0",
         "@types/node": "^24.2.1",
+        "electron": "^40.6.0",
+        "electron-builder": "^26.8.1",
         "esbuild": "^0.25.2",
         "eslint": "^9.33.0",
         "eslint-config-prettier": "^10.1.8",

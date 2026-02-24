@@ -14,7 +14,10 @@ import { LocaleManager } from "../locale/locale_manager.js";
 
 import { BasicSoundBank } from "spessasynth_core";
 import { WHATS_NEW } from "../../changelog.js";
-import type { LocaleCode } from "../locale/locale_files/locale_list.ts";
+import {
+    type LocaleCode,
+    getBestLocale
+} from "../locale/locale_files/locale_list.js";
 import type { MIDIFile } from "../utils/drop_file_handler.ts";
 import {
     DEFAULT_SAVED_SETTINGS,
@@ -154,9 +157,7 @@ async function saveSoundFontToIndexedDB(arr: ArrayBuffer) {
 let context: AudioContext;
 
 // Attempt to load soundfont from indexed db
-async function demoInit(initLocale: LocaleCode) {
-    // Initialize the locale management system. do it here because we want it ready before all js classes do their things
-    const localeManager = new LocaleManager(initLocale);
+async function demoInit(localeManager: LocaleManager) {
     try {
         context = new AudioContext({
             sampleRate: readSampleRateParam()
@@ -373,11 +374,22 @@ if (saved !== null) {
         resolve(saved);
     });
 }
-// Get locale from saved settings or browser: "en-US" will turn into just "en"
-const initLocale: LocaleCode = saved?.interface?.language
-    ? (saved?.interface?.language ??
-      (navigator.language.split("-")[0].toLowerCase() as LocaleCode))
-    : (navigator.language.split("-")[0].toLowerCase() as LocaleCode);
+const initLocale: LocaleCode = saved?.interface?.language ?? getBestLocale();
+const earlyLocaleManager = new LocaleManager(initLocale);
+
+for (const element of document.querySelectorAll("*[translate-path]")) {
+    earlyLocaleManager.bindObjectProperty(
+        element,
+        "textContent",
+        element.getAttribute("translate-path") ?? ""
+    );
+}
+for (const e of document.querySelectorAll("*[translate-path-title]")) {
+    const element = e as HTMLElement;
+    const path = element.getAttribute("translate-path-title") ?? "";
+    earlyLocaleManager.bindObjectProperty(element, "textContent", path + ".title");
+    earlyLocaleManager.bindObjectProperty(element, "title", path + ".description");
+}
 
 // Remove the old files
 fileInput.value = "";
@@ -404,7 +416,7 @@ async function playDemoSong(fileName: string) {
     await startMidi([new File([await r.arrayBuffer()], fileName)]);
 }
 
-await demoInit(initLocale);
+await demoInit(earlyLocaleManager);
 
 console.info("Demo init finished");
 sfUpload.style.display = "flex";

@@ -1,0 +1,53 @@
+appId: com.spessasus.spessasynth
+productName: SpessaSynth
+copyright: Copyright © 2024 spessasus
+
+directories:
+  app: electron-dist
+  output: release
+
+files:
+  - "**/*"
+
+extraResources:
+  - from: soundfonts
+    to: soundfonts
+    filter:
+      - "**/*"
+
+icon: src/website/spessasynth_logo_rounded.png
+
+mac:
+  category: public.app-category.music
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
+linux:
+  category: Audio
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64

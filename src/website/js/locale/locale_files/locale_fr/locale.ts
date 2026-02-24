@@ -23,6 +23,7 @@ export const localeFrench = {
         startingSynthesizer: "Démarrage du synthétiseur...",
         savingSoundfont:
             "Sauvegarde de la banque de sons pour une utilisation ultérieure...",
+        pressAnywhere: "Cliquez n'importe où pour démarrer l'application",
         noWebAudio: "Votre navigateur ne supporte pas l'audio par le web.",
         done: "Prêt !"
     },

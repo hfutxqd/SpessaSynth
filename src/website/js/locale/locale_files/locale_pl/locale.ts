@@ -18,7 +18,8 @@ export const localePolish = {
         startingSynthesizer: "Uruchamianie syntezatora...",
         savingSoundfont: "Zapisywanie SoundFonta do przeglądarki...",
         noWebAudio: "Twoja przeglądarka nie wspiera Web Audio.",
-        done: "Gotowe!"
+        done: "Gotowe!",
+        pressAnywhere: "Kliknij gdziekolwiek, aby uruchomić aplikację"
     },
 
     // Top bar buttons

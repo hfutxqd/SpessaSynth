@@ -26,7 +26,8 @@ export const localePortuguese = {
         startingSynthesizer: "Iniciando sintetizador...",
         savingSoundfont: "Salvando SoundFont para reutilização...",
         noWebAudio: "Seu navegador não suporta Web Audio.",
-        done: "Pronto!"
+        done: "Pronto!",
+        pressAnywhere: "Clique em qualquer lugar para iniciar o aplicativo"
     },
 
     // Top bar buttons
