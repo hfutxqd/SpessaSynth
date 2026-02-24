@@ -3,6 +3,8 @@
 /dist/
 /local-dev/
 /local-edition-build/
+/electron-dist/
+/release/
 /src/spessasynth_lib/synthetizer/freeverb_unused/
 /src/website/server/config.json
 /server
